@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عندك رسالة خاصة ❤️</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خطوط عربية جميلة من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FFF5F5',
+                        warmBeige: '#F9E0E3',
+                        softRose: '#E5989B',
+                        dustyRose: '#C9184A',
+                        warmBurgundy: '#A4133C',
+                        deepBurgundy: '#590D22',
+                        goldAccent: '#D4AF37',
+                        textDark: '#3D0C11'
+                    },
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'sans-serif'],
+                        amiri: ['Amiri', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* إعدادات الخلفية والخطوط الأساسية بتدرج أحمر مخملي ناعم */
+        body {
+            background-color: #FFF0F3;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(164, 19, 60, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(201, 24, 74, 0.09) 0%, transparent 45%),
+                radial-gradient(#E5989B 0.75px, transparent 0.75px);
+            background-size: 100% 100%, 100% 100%, 26px 26px;
+            color: #3D0C11;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+
+        /* حركة نبض ناعمة لختم الظرف */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(164, 19, 60, 0.5); }
+            50% { transform: scale(1.06); box-shadow: 0 0 0 14px rgba(164, 19, 60, 0); }
+        }
+        .pulse-heart {
+            animation: softPulse 2.2s infinite ease-in-out;
+        }
+
+        /* حركة ظهور البطاقات */
+        @keyframes fadeUpIn {
+            0% { opacity: 0; transform: translateY(18px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .card-animate {
+            animation: fadeUpIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* حركة اهتزاز خفيفة ولطيفة عند الضغط على "لا" */
+        @keyframes cuteShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px) rotate(-1deg); }
+            40% { transform: translateX(8px) rotate(1deg); }
+            60% { transform: translateX(-6px) rotate(-0.5deg); }
+            80% { transform: translateX(6px) rotate(0.5deg); }
+        }
+        .shake-anim {
+            animation: cuteShake 0.4s ease-in-out;
+        }
+
+        /* حركة قفز الإيموجي عند تغييره */
+        @keyframes emojiPop {
+            0% { transform: scale(0.5); }
+            60% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+        .emoji-pop {
+            animation: emojiPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* تنسيق القلوب والإيموجي المتطايرة */
+        .floating-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            animation: floatUp linear forwards;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.25);
+                opacity: 0;
+            }
+        }
+
+        /* شريط التقدم المخصص */
+        .progress-bar-fill {
+            transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* تخصيص الظل الناعم للورقة */
+        .paper-shadow {
+            box-shadow: 0 22px 55px -12px rgba(89, 13, 34, 0.22), 0 6px 20px -4px rgba(164, 19, 60, 0.14);
+        }
+
+        /* تصميم غطاء الظرف */
+        .envelope-flap {
+            clip-path: polygon(0 0, 100% 0, 50% 62%);
+            transition: transform 0.6s ease;
+            transform-origin: top center;
+        }
+
+        /* تنسيقات وحركات ستيكرات الدببة (Bubu/Dudu) */
+        .sticker-img {
+            filter: drop-shadow(0 10px 18px rgba(89, 13, 34, 0.22));
+            user-select: none;
+            -webkit-user-drag: none;
+            background: transparent;
+        }
+
+        /* حركة تلويح ونطّ خفيف للدب المبتسم */
+        @keyframes bearWave {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-6px) rotate(-4deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-5px) rotate(4deg); }
+        }
+        .sticker-wave {
+            animation: bearWave 2.6s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+
+        /* حركة اهتزاز وبكاء درامي كيوت عند الضغط على "لا" */
+        @keyframes bearCryShake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            15% { transform: translate(-7px, -4px) rotate(-5deg) scale(1.06); }
+            30% { transform: translate(7px, -2px) rotate(5deg) scale(1.06); }
+            45% { transform: translate(-6px, 2px) rotate(-4deg) scale(1.04); }
+            60% { transform: translate(6px, -3px) rotate(4deg) scale(1.05); }
+            75% { transform: translate(-4px, 1px) rotate(-2deg) scale(1.02); }
+        }
+        .sticker-cry-shake {
+            animation: bearCryShake 0.65s ease-in-out infinite;
+            transform-origin: center bottom;
+        }
+
+        /* حركة طفو ناعمة للدب مع باقة الورد */
+        @keyframes bearFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-8px) scale(1.04); }
+        }
+        .sticker-float {
+            animation: bearFloat 3s ease-in-out infinite;
+        }
+
+        /* تنسيق القلوب والنجوم عند كل لمسة */
+        .tap-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 90;
+            user-select: none;
+            animation: tapBurst 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes tapBurst {
+            0% {
+                transform: translate(-50%, -50%) scale(0.4);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* تنسيق الكونفيتي الذهبي */
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            z-index: 75;
+            top: -20px;
+            border-radius: 3px;
+            animation: confettiFall linear forwards;
+        }
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(108vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* تنسيق شريط مقياس الحب المشاكس */
+        input[type="range"].love-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 12px;
+            border-radius: 9999px;
+            background: linear-gradient(to left, #590D22, #A4133C, #C9184A, #D4AF37);
+            outline: none;
+        }
+        input[type="range"].love-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #FFF5F5;
+            border: 3px solid #A4133C;
+            box-shadow: 0 4px 12px rgba(89, 13, 34, 0.35);
+            cursor: grab;
+        }
+        input[type="range"].love-slider::-moz-range-thumb {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #FFF5F5;
+            border: 3px solid #A4133C;
+            box-shadow: 0 4px 12px rgba(89, 13, 34, 0.35);
+            cursor: grab;
+        }
+
+        /* كانفاس بطاقة الخدش */
+        #scratch-canvas {
+            touch-action: none;
+            cursor: pointer;
+        }
+
+        /* تنسيق بطاقات أسماء الدلع المتوهجة */
+        .nickname-pill {
+            direction: ltr;
+            unicode-bidi: isolate;
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            background: linear-gradient(135deg, #FFF5F5 0%, #F9E0E3 100%);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            color: #590D22;
+            box-shadow: 0 2px 8px rgba(164, 19, 60, 0.08);
+        }
+        .nickname-pill:hover {
+            transform: translateY(-2px) scale(1.04);
+            border-color: #D4AF37;
+            box-shadow: 0 6px 16px rgba(212, 175, 55, 0.3), 0 0 10px rgba(201, 24, 74, 0.15);
+        }
+        .nickname-pill.active-glow {
+            background: linear-gradient(135deg, #A4133C 0%, #590D22 100%);
+            color: #FFF5F5;
+            border-color: #D4AF37;
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.65), 0 0 8px rgba(201, 24, 74, 0.45);
+            transform: scale(1.08);
+        }
+
+        /* بطاقة تسليط الضوء على الاسم المختار */
+        @keyframes spotlightGlow {
+            0%, 100% { box-shadow: 0 0 18px rgba(212, 175, 55, 0.35), inset 0 0 12px rgba(212, 175, 55, 0.15); }
+            50% { box-shadow: 0 0 32px rgba(212, 175, 55, 0.6), inset 0 0 20px rgba(212, 175, 55, 0.28); }
+        }
+        .spotlight-card {
+            animation: spotlightGlow 2.8s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="font-tajawal min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 pb-24">
+
+    <!-- حاوية القلوب المتطايرة -->
+    <div id="particles-container"></div>
+
+    <!-- الشاشة الرئيسية -->
+    <main class="w-full max-w-lg mx-auto relative z-10">
+
+        <!-- 1. شاشة البداية: الظرف المغلق -->
+        <section id="envelope-screen" class="flex flex-col items-center text-center transition-all duration-700">
+            <div class="mb-4">
+                <span class="inline-block bg-warmBurgundy/10 text-warmBurgundy text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full border border-softRose/80">
+                    رسالة خاصة جداً.. افتحيها بابتسامة ❤️
+                </span>
+            </div>
+
+            <!-- ستيكر الدب الملوّح والمبتسم -->
+            <div class="w-28 h-28 sm:w-32 sm:h-32 mx-auto mb-2 flex items-center justify-center sticker-wave">
+                <img src="92544027.png" alt="دب يلوح بيده" class="w-full h-full object-contain sticker-img"
+                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                <span class="hidden text-6xl sm:text-7xl select-none">🐻</span>
+            </div>
+
+            <h1 class="font-amiri text-2xl sm:text-3xl font-bold text-deepBurgundy mb-2 leading-relaxed">
+                عندك رسالة من القلب..
+            </h1>
+            <p class="text-textDark/80 text-sm sm:text-base mb-8">
+                افتحي الظرف لما تاخدي استراحة من الدراسة وتروق بالك
+            </p>
+
+            <!-- مجسم الظرف التفاعلي باللون الأحمر المخملي -->
+            <div id="envelope-box" class="relative w-full max-w-sm h-56 sm:h-64 bg-gradient-to-br from-[#800F2F] to-[#590D22] rounded-2xl paper-shadow border border-goldAccent/40 overflow-hidden cursor-pointer group" onclick="openEnvelope()">
+                <!-- الجزء العلوي (الغطاء) -->
+                <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#A4133C] to-[#800F2F] envelope-flap group-hover:scale-y-95 z-10 shadow-md"></div>
+                
+                <!-- خطوط داخلية ذهبية ناعمة للظرف -->
+                <div class="absolute inset-2 border border-goldAccent/30 rounded-xl pointer-events-none z-20"></div>
+
+                <!-- ختم القلب (الزر التفاعلي) -->
+                <div class="absolute inset-0 flex items-center justify-center z-30">
+                    <button type="button" class="pulse-heart w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-[#C9184A] to-[#FF4D6D] text-cream flex items-center justify-center shadow-xl border-4 border-goldAccent/80 hover:from-[#A4133C] hover:to-[#C9184A] transition-colors focus:outline-none">
+                        <svg class="w-8 h-8 sm:w-9 sm:h-9 fill-current drop-shadow" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="absolute bottom-4 left-0 right-0 text-center z-20">
+                    <span class="text-xs sm:text-sm font-medium text-cream/90 tracking-wide">إلى: أغلى إنسانة عندي</span>
+                </div>
+            </div>
+
+            <!-- زر بديل واضح للفتح -->
+            <button type="button" onclick="openEnvelope()" class="mt-8 bg-gradient-to-l from-warmBurgundy to-deepBurgundy hover:from-dustyRose hover:to-warmBurgundy text-cream font-medium px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 text-sm sm:text-base border border-goldAccent/30">
+                <span>افتحي الظرف</span>
+                <svg class="w-4 h-4 fill-current text-cream" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </button>
+        </section>
+
+        <!-- 2. بوابة السؤال الفكاهي التفاعلي قبل فتح الرسالة ("بتحبيني؟") -->
+        <section id="love-gate-screen" class="hidden flex-col items-center">
+            <div id="gate-card" class="w-full bg-white/95 backdrop-blur-sm rounded-3xl p-6 sm:p-8 paper-shadow border border-softRose/80 text-center relative overflow-hidden min-h-[370px] flex flex-col justify-center">
+                
+                <!-- زخرفة خفيفة -->
+                <div class="absolute -top-6 -right-6 w-24 h-24 bg-softRose/20 rounded-full pointer-events-none"></div>
+                <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-warmBeige/70 rounded-full pointer-events-none"></div>
+
+                <div class="relative z-10 flex flex-col items-center">
+                    <span class="inline-block bg-warmBeige text-warmBurgundy text-xs font-bold px-3.5 py-1 rounded-full mb-4 border border-softRose/50">
+                        فحص أمني قبل الدخول للرسالة
+                    </span>
+
+                    <!-- ستيكر الدب المتفاعل (يتغير حسب الاختيار مع حركة مناسبة) -->
+                    <div id="gate-emoji" class="w-32 h-32 sm:w-36 sm:h-36 mb-3 flex items-center justify-center sticker-wave select-none">
+                        <img id="gate-sticker-img" src="92544027.png" alt="دب كيوت" class="w-full h-full object-contain sticker-img"
+                             onerror="this.style.display='none'; document.getElementById('gate-sticker-fallback').classList.remove('hidden');">
+                        <span id="gate-sticker-fallback" class="hidden text-6xl sm:text-7xl">🥺</span>
+                    </div>
+
+                    <!-- رسالة رد الفعل القصيرة -->
+                    <div id="gate-reaction" class="min-h-[28px] mb-2">
+                        <span id="gate-reaction-badge" class="hidden text-xs sm:text-sm font-bold text-dustyRose bg-warmBeige/90 px-3.5 py-1 rounded-full border border-softRose/60"></span>
+                    </div>
+
+                    <h2 id="gate-title" class="font-amiri text-2xl sm:text-3xl font-bold text-deepBurgundy mb-6 leading-snug">
+                        سؤال مهم جداً قبل ما تكملي:<br>بتحبيني؟ 🥺
+                    </h2>
+
+                    <!-- منطقة الأزرار (يب تكبر، لا تصغر ثم تهرب!) -->
+                    <div id="gate-buttons-area" class="w-full flex flex-wrap items-center justify-center gap-4 min-h-[110px] relative">
+                        <button id="yes-btn" type="button" onclick="handleYesClick()" class="bg-gradient-to-l from-dustyRose via-warmBurgundy to-deepBurgundy text-cream font-bold px-7 py-3 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-goldAccent/50 z-20 cursor-pointer whitespace-nowrap">
+                            يب طبعاً ❤️
+                        </button>
+
+                        <button id="no-btn" type="button" onclick="handleNoClick(event)" onmouseover="handleNoHover()" class="bg-warmBeige hover:bg-softRose/40 text-warmBurgundy font-bold px-6 py-3 rounded-2xl border border-softRose/70 transition-all duration-200 z-10 cursor-pointer whitespace-nowrap select-none">
+                            لا 😒
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. شاشة المحتوى التفاعلي للرسالة القلبية -->
+        <section id="letter-screen" class="hidden flex-col gap-5">
+
+            <!-- قسم عداد العلاقة (قريبين نكمل 9 شهور) -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-5 paper-shadow border border-softRose/60">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">🗓️</span>
+                        <h2 class="font-bold text-deepBurgundy text-sm sm:text-base">قصتنا الحلوة</h2>
+                    </div>
+                    <span class="bg-warmBurgundy text-cream text-xs font-bold px-3 py-1 rounded-full shadow-sm">قريبين من 9 شهور</span>
+                </div>
+
+                <!-- شريط التقدم -->
+                <div class="w-full bg-warmBeige h-3.5 rounded-full overflow-hidden my-3 p-0.5">
+                    <div id="relationship-progress" class="progress-bar-fill h-full bg-gradient-to-l from-deepBurgundy via-warmBurgundy to-dustyRose rounded-full" style="width: 0%;"></div>
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-textDark/75">
+                    <span>أول يوم</span>
+                    <span class="font-bold text-warmBurgundy">باقي أيام قليلة ونكملهم سوا ❤️</span>
+                    <span>9 شهور</span>
+                </div>
+            </div>
+
+            <!-- بطاقة الرسالة المتقلبة -->
+            <div id="card-container" class="bg-white/95 backdrop-blur-sm rounded-3xl p-6 sm:p-8 paper-shadow border border-softRose/70 min-h-[290px] sm:min-h-[320px] flex flex-col justify-between relative overflow-hidden">
+                
+                <!-- زخرفة زاوية ناعمة -->
+                <div class="absolute -top-6 -left-6 w-24 h-24 bg-softRose/25 rounded-full pointer-events-none"></div>
+                <div class="absolute -bottom-8 -right-8 w-28 h-28 bg-warmBeige/80 rounded-full pointer-events-none"></div>
+
+                <!-- رأس البطاقة -->
+                <div class="relative z-10 flex items-center justify-between mb-4">
+                    <span id="card-badge" class="text-xs font-bold tracking-wide text-warmBurgundy bg-warmBeige px-3 py-1 rounded-full">
+                        الرسالة 1 من 4
+                    </span>
+                    <span id="card-icon" class="text-2xl">🌸</span>
+                </div>
+
+                <!-- ستيكر دب باقة الورد للبطاقات -->
+                <div class="relative z-10 w-24 h-24 sm:w-28 sm:h-28 mx-auto -mt-2 mb-1 flex items-center justify-center sticker-float">
+                    <img src="f5a83ebe.png" alt="دب مع باقة ورد حمراء" class="w-full h-full object-contain sticker-img"
+                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <span class="hidden text-5xl select-none">🐻🌹</span>
+                </div>
+
+                <!-- عنوان ونص البطاقة -->
+                <div id="card-content" class="relative z-10 flex-1 flex flex-col justify-center py-2">
+                    <h3 id="card-title" class="font-amiri text-xl sm:text-2xl font-bold text-deepBurgundy mb-3">
+                        دعم وقت الدراسة
+                    </h3>
+                    <p id="card-text" class="text-textDark leading-loose text-base sm:text-lg font-normal">
+                        <!-- يتم تعبئته بواسطة JavaScript -->
+                    </p>
+                </div>
+
+                <!-- مؤشر النقاط السفلي -->
+                <div id="dots-container" class="relative z-10 flex items-center justify-center gap-2 mt-6 mb-2">
+                    <!-- يتم إنشاؤه ديناميكياً -->
+                </div>
+            </div>
+
+            <!-- أزرار التنقل والتحكم -->
+            <div id="nav-controls" class="flex items-center justify-between gap-3">
+                <button id="prev-btn" type="button" onclick="changeCard(-1)" class="flex-1 bg-warmBeige hover:bg-softRose/50 text-warmBurgundy font-medium py-3.5 px-4 rounded-2xl transition-all disabled:opacity-40 disabled:cursor-not-allowed text-sm sm:text-base flex items-center justify-center gap-1.5 border border-softRose/40">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    <span>السابقة</span>
+                </button>
+
+                <button id="next-btn" type="button" onclick="changeCard(1)" class="flex-[1.6] bg-warmBurgundy hover:bg-deepBurgundy text-cream font-medium py-3.5 px-6 rounded-2xl shadow-md hover:shadow-lg transition-all text-sm sm:text-base flex items-center justify-center gap-1.5">
+                    <span id="next-btn-text">الرسالة اللي بعدها</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+            </div>
+
+            <!-- التفاعل الفكاهي الثاني في البطاقة الأخيرة -->
+            <div id="final-actions" class="hidden flex-col items-center gap-3 mt-1 bg-white/85 backdrop-blur-sm p-5 rounded-3xl border border-softRose/60 paper-shadow">
+                <div class="w-24 h-24 flex items-center justify-center sticker-float -mb-1">
+                    <img src="f5a83ebe.png" alt="دب مع باقة ورد" class="w-full h-full object-contain sticker-img"
+                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <span class="hidden text-5xl select-none">🌹</span>
+                </div>
+                <div class="w-full text-center text-sm sm:text-base font-bold text-deepBurgundy mb-1">
+                    بما إننا بعاد عن بعض.. بس تخلصي امتحانات ندخل مكالمة سوا؟ 📞❤️
+                </div>
+                <div id="final-btns-wrap" class="w-full flex flex-wrap items-center justify-center gap-3 relative min-h-[68px]">
+                    <button type="button" onclick="sendLoveBurst()" class="bg-gradient-to-l from-dustyRose via-warmBurgundy to-deepBurgundy text-cream font-bold py-3 px-7 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:scale-95 text-base flex items-center justify-center gap-2 border border-goldAccent/40 z-10">
+                        <span>أكيد! 📞❤️</span>
+                    </button>
+                    <button id="runaway-btn" type="button" onmouseover="dodgeFinalButton(event)" ontouchstart="dodgeFinalButton(event)" onclick="dodgeFinalButton(event)" class="bg-warmBeige text-warmBurgundy font-bold py-3 px-6 rounded-2xl border border-softRose/70 text-sm transition-all duration-200 select-none z-20">
+                        مستحيل
+                    </button>
+                </div>
+                <div id="dodge-msg" class="hidden text-center text-xs font-bold text-dustyRose bg-warmBeige/90 px-3 py-1 rounded-full border border-softRose/50"></div>
+                <div id="love-reply-msg" class="hidden w-full flex-col items-center gap-3 text-center text-sm font-bold text-warmBurgundy bg-warmBeige px-4 py-4 rounded-2xl card-animate border border-goldAccent/50">
+                    <div class="w-24 h-24 mx-auto sticker-float">
+                        <img src="f5a83ebe.png" alt="دب مع باقة ورد حمراء" class="w-full h-full object-contain sticker-img"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                        <span class="hidden text-5xl select-none">🐻🌹</span>
+                    </div>
+                    <p class="leading-relaxed">
+                        تمت الموافقة على المكالمة! 🎉<br>
+                        بستنى ندخل مكالمة سوا بعد الامتحانات، لو المسافات بيننا بعيدة قلبي دايماً عندك 📞🌹❤️
+                    </p>
+                    <button type="button" onclick="sendRemoteKiss()" class="bg-gradient-to-l from-dustyRose to-warmBurgundy text-cream font-bold px-6 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center gap-2 border border-goldAccent/50">
+                        <span>إرسال بوسة عن بُعد 💋</span>
+                    </button>
+                    <span id="kiss-status" class="hidden text-xs text-deepBurgundy font-bold">وصلت البوسة مع ألف قلب! 💋❤️</span>
+                </div>
+                <button type="button" onclick="restartLetter()" class="text-xs sm:text-sm text-textDark/70 hover:text-warmBurgundy underline underline-offset-4 py-1 transition-colors mt-1">
+                    إعادة قراءة الرسالة من الأول
+                </button>
+            </div>
+
+            <!-- الإضافات التفاعلية الجديدة: بطاقة الخدش + مولد أسباب الحب + مقياس الحب المشاكس -->
+            <div class="flex flex-col gap-5 mt-2">
+
+                <!-- أ. بطاقة خدش سحرية (Scratch-to-Reveal Card) -->
+                <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-5 sm:p-6 paper-shadow border border-softRose/70 text-center">
+                    <div class="flex items-center justify-center gap-2 mb-3">
+                        <span class="text-xl">✨</span>
+                        <h3 class="font-amiri text-xl font-bold text-deepBurgundy">بطاقة خدش سحرية</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-textDark/75 mb-4">امسحي الطبقة الذهبية بإصبعك أو بالماوس لتشوفي السر المخبي:</p>
+
+                    <div class="relative w-full h-36 rounded-2xl overflow-hidden border-2 border-goldAccent/70 shadow-inner bg-gradient-to-br from-cream to-warmBeige flex items-center justify-center px-5">
+                        <p class="font-amiri text-lg sm:text-xl font-bold text-deepBurgundy leading-relaxed select-none">
+                            أنتِ أحلى شي صار بحياتي.. ولا علامة ولا مسافة رح تغيّر حبي إلك ❤️
+                        </p>
+                        <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full z-10"></canvas>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-3 mt-4">
+                        <button type="button" onclick="revealScratchCard()" class="text-xs font-bold bg-warmBurgundy text-cream px-4 py-2 rounded-full hover:bg-deepBurgundy transition-colors shadow-sm">
+                            اكشفيها كاملة ✨
+                        </button>
+                        <button type="button" onclick="initScratchCard()" class="text-xs font-bold bg-warmBeige text-warmBurgundy px-4 py-2 rounded-full border border-softRose/60 hover:bg-softRose/40 transition-colors">
+                            إعادة التغطية 🔄
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ب. زر "اضغطي لتعرفي ليش بحبك" (Random Reasons Generator) -->
+                <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-5 sm:p-6 paper-shadow border border-softRose/70 text-center">
+                    <div class="flex items-center justify-center gap-2 mb-3">
+                        <span class="text-xl">💌</span>
+                        <h3 class="font-amiri text-xl font-bold text-deepBurgundy">ليش بحبك؟</h3>
+                    </div>
+
+                    <div id="reason-box" class="min-h-[84px] flex items-center justify-center bg-gradient-to-br from-cream to-warmBeige rounded-2xl p-4 mb-4 border border-softRose/50">
+                        <p id="reason-text" class="text-sm sm:text-base font-bold text-deepBurgundy leading-relaxed">
+                            اضغطي عالزر وشوفي أول سبب ❤️
+                        </p>
+                    </div>
+
+                    <button type="button" onclick="showNextReason()" class="bg-gradient-to-l from-dustyRose via-warmBurgundy to-deepBurgundy text-cream font-bold px-6 py-3 rounded-2xl shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:scale-95 text-sm sm:text-base border border-goldAccent/40">
+                        اضغطي لتعرفي ليش بحبك 💖
+                    </button>
+                </div>
+
+                <!-- ج. مقياس "قديش بتحبني؟" المشاكس (Unbreakable Love Slider) -->
+                <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-5 sm:p-6 paper-shadow border border-softRose/70 text-center">
+                    <div class="flex items-center justify-center gap-2 mb-2">
+                        <span class="text-xl">🎚️</span>
+                        <h3 class="font-amiri text-xl font-bold text-deepBurgundy">مقياس "قديش بتحبيني؟"</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-textDark/75 mb-4">جربي تنزليه تحت الـ 100% إذا بتقدري 😉</p>
+
+                    <div class="flex items-center justify-center gap-2 mb-3">
+                        <span id="love-slider-value" class="font-extrabold text-2xl text-warmBurgundy">∞%</span>
+                        <span class="text-xl">❤️</span>
+                    </div>
+
+                    <input id="love-slider" type="range" min="0" max="100" value="100" class="love-slider w-full mb-3"
+                           oninput="onLoveSliderInput(this.value)"
+                           onchange="bounceLoveSliderBack()"
+                           onmouseup="bounceLoveSliderBack()"
+                           ontouchend="bounceLoveSliderBack()">
+
+                    <div id="slider-toast" class="hidden text-xs sm:text-sm font-bold text-dustyRose bg-warmBeige px-4 py-1.5 rounded-full border border-softRose/60 inline-block">
+                        مستحيل ينزل عن 100%! 😂❤️
+                    </div>
+                </div>
+
+                <!-- د. القسم الأخير: أسمائكِ عندي 💌 (My Names for You) -->
+                <div id="nicknames-section" class="bg-white/95 backdrop-blur-sm rounded-3xl p-5 sm:p-7 paper-shadow border border-goldAccent/60 text-center relative overflow-hidden">
+                    <!-- زخارف ناعمة -->
+                    <div class="absolute -top-8 -right-8 w-28 h-28 bg-softRose/20 rounded-full pointer-events-none"></div>
+                    <div class="absolute -bottom-8 -left-8 w-28 h-28 bg-warmBeige/80 rounded-full pointer-events-none"></div>
+
+                    <div class="relative z-10">
+                        <span class="inline-block bg-warmBeige text-warmBurgundy text-xs font-bold px-3.5 py-1 rounded-full mb-3 border border-goldAccent/50">
+                            الصفحة الأخيرة ✨
+                        </span>
+                        <h3 class="font-amiri text-2xl sm:text-3xl font-bold text-deepBurgundy mb-2">
+                            أسمائكِ عندي 💌
+                        </h3>
+                        <p class="text-xs sm:text-sm text-textDark/75 mb-5">
+                            كل اسم منهم بيوصف قد إيش إنتِ غالية على قلبي.. اضغطي على أي اسم أو اختاري واحد عشوائي ❤️
+                        </p>
+
+                        <!-- بطاقة تسليط الضوء (Spotlight Card) -->
+                        <div id="nickname-spotlight" class="spotlight-card bg-gradient-to-br from-[#590D22] via-[#800F2F] to-[#A4133C] rounded-2xl p-5 sm:p-6 mb-5 border-2 border-goldAccent/80 flex flex-col items-center justify-center min-h-[108px]">
+                            <span class="text-xs text-cream/80 mb-1.5 font-medium">الاسم المختار إلك هسا ✨</span>
+                            <div id="spotlight-text" dir="ltr" class="font-bold text-2xl sm:text-3xl text-cream tracking-wide drop-shadow">
+                                My favorite girl ❤️
+                            </div>
+                        </div>
+
+                        <!-- زر اختيار اسم دلع عشوائي -->
+                        <button type="button" onclick="pickRandomNickname()" class="mb-6 bg-gradient-to-l from-goldAccent via-[#E5C158] to-goldAccent hover:brightness-105 text-deepBurgundy font-extrabold px-6 py-3 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:scale-95 text-sm sm:text-base border border-deepBurgundy/20">
+                            اختاريلي اسم دلع عشوائي ✨
+                        </button>
+
+                        <!-- شبكة أسماء الدلع التفاعلية -->
+                        <div id="nicknames-container" dir="ltr" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 max-h-[340px] overflow-y-auto p-2 rounded-2xl bg-cream/60 border border-softRose/40">
+                            <!-- يتم توليد الأسماء تلقائياً بواسطة JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- هـ. بطاقة المفاجأة التشويقية الأخيرة -->
+                <div id="surprise-teaser-section" class="spotlight-card bg-gradient-to-br from-[#590D22] via-[#800F2F] to-[#A4133C] rounded-3xl p-6 sm:p-8 paper-shadow border-2 border-goldAccent/80 text-center relative overflow-hidden">
+                    <!-- زخارف ناعمة -->
+                    <div class="absolute -top-6 -left-6 w-24 h-24 bg-goldAccent/15 rounded-full pointer-events-none"></div>
+                    <div class="absolute -bottom-8 -right-8 w-28 h-28 bg-dustyRose/25 rounded-full pointer-events-none"></div>
+
+                    <div class="relative z-10 flex flex-col items-center">
+                        <span class="inline-block bg-cream/15 text-cream text-xs font-bold px-3.5 py-1 rounded-full mb-3 border border-goldAccent/50">
+                            استني شوي.. لسا ما خلصنا 👀
+                        </span>
+
+                        <h3 class="font-amiri text-2xl sm:text-3xl font-bold text-cream mb-4 leading-relaxed drop-shadow pulse-heart px-4 py-1 rounded-2xl">
+                            فيه عندي الك مفاجأة 😈
+                        </h3>
+
+                        <button type="button" onclick="revealSurpriseTeaser()" class="bg-gradient-to-l from-goldAccent via-[#E5C158] to-goldAccent hover:brightness-105 text-deepBurgundy font-extrabold px-7 py-3 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:scale-95 text-sm sm:text-base border border-deepBurgundy/20">
+                            شو هي؟ 👀
+                        </button>
+
+                        <div id="surprise-teaser-msg" class="hidden mt-4 w-full max-w-sm bg-cream/95 text-deepBurgundy font-bold text-sm sm:text-base px-5 py-3 rounded-2xl border border-goldAccent/70 shadow-md">
+                            لسا بكير عليها.. خليكي مستنية! 😉❤️
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- زر عائم لطيف: إرسال حضن / بوسة افتراضية مع عدّاد -->
+    <button id="hug-fab" type="button" onclick="sendVirtualHug()" class="fixed bottom-5 left-5 z-50 bg-gradient-to-tr from-deepBurgundy via-warmBurgundy to-dustyRose text-cream px-4 py-3 rounded-full shadow-2xl border-2 border-goldAccent/70 flex items-center gap-2 hover:scale-105 active:scale-95 transition-all cursor-pointer">
+        <span class="text-lg">🤗</span>
+        <span class="text-xs sm:text-sm font-bold hidden sm:inline">اضغطي إذا اشتقتيلي</span>
+        <span id="hug-counter" class="bg-cream text-deepBurgundy text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[24px] text-center">0</span>
+    </button>
+
+    <!-- تذييل بسيط -->
+    <footer class="mt-8 text-center text-xs text-deepBurgundy/60 font-medium">
+        كُتبت بكل حب عشان تضل تذكّرك قد إيش أنا فخور فيكِ ❤️
+    </footer>
+
+    <script>
+        // بيانات أقسام الرسالة الأساسية الصادقة
+        const letterCards = [
+            {
+                icon: "📚",
+                title: "دعم وقت الدراسة",
+                text: "حبيبتي، بعرف إنك تعبانة هسا من دراستك ومضغوطة. بدي تقرئي هاد الكلام وتعرفي إني فخور فيكِ بكل الأحوال؛ لو الامتحان من أربعين وجبتي عشرين والله لأكون مبسوط لك. لا تفكري بالعلامات اللي راحت، علامتك ما رح تغير فيكِ شي ولا رح تغير حبي لكِ، وإن شاء الله تجيبي علامة عالية."
+            },
+            {
+                icon: "🤍",
+                title: "إحنا أقوى من أي ضغط",
+                text: "بعرف إن الأهل أحياناً بيحكوا كلام بيوتر، بس كوني مقتنعة إنك سويتي اللي عليكِ. أنا ما رح أتغير عليكِ أبداً ولا بتفرق معي علامة؛ الأهم عندي راحتك ونفسيتك وضحكتك الحلوة."
+            },
+            {
+                icon: "🗓️",
+                title: "قريبين نكمل 9 شهور",
+                text: "والله ولا مرة ندمت إني اخترتك. بعرف إنه بتصير بيننا مشاكل وطوشات، بس مع كل مشكلة حبي لكِ بيزيد. الأهم دايماً إنه ما ننام وإحنا زعلانين؛ نلاقي حل يرضينا الاثنين متل ما دايماً بنعمل."
+            },
+            {
+                icon: "🌹",
+                title: "الثقة والأمان (وللأبد)",
+                text: "خليكِ واثقة إنك لو قلتي لي أي شي بصراحة، مستحيل أزعل منك لأني واثق فيكِ. بحبك، بحب عيونك وشعرك ووجهك وكل شي فيكِ، ومستحيل أتركك. بالتوفيق بدراستك يا عمري، وأنا دايماً موجود جنبك."
+            }
+        ];
+
+        // متغيرات بوابة "بتحبيني؟"
+        let noClickCount = 0;
+        let yesScale = 1;
+        let noScale = 1;
+        const angryEmojis = ['😤', '😠', '😡', '🥺💔', '💢', '😾', '🧸'];
+        const noReactions = [
+            "متأكدة؟ جربي كمان مرة 😤",
+            "ليش عم تكبسي لا؟ أنا زعلت!",
+            "زر (يب) أحلى صح؟ 👀",
+            "قلبي الصغير لا يتحمل 🥺",
+            "مش على كيفك، رح يهرب الزر!",
+            "مستسلمة ولا لسا؟ 😂",
+            "خلص اختاري (يب طبعاً) ❤️"
+        ];
+
+        // متغيرات الزر الهارب النهائي والعدّاد العائم
+        const finalDodgeMessages = [
+            "مستحيل؟ مش على كيفك 😂",
+            "ما بتقدري تكبسيه!",
+            "خيار ملغي من السيستم 😉",
+            "جربي زر أكيد!"
+        ];
+        let finalDodgeIdx = 0;
+        let hugCount = 0;
+        let currentIndex = 0;
+
+        // 1. فتح الظرف والانتقال لبوابة سؤال "بتحبيني؟"
+        function openEnvelope() {
+            const envelopeScreen = document.getElementById('envelope-screen');
+            const gateScreen = document.getElementById('love-gate-screen');
+            
+            createParticles(20, ['❤️', '🌹', '✨']);
+
+            envelopeScreen.style.opacity = '0';
+            envelopeScreen.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                envelopeScreen.classList.add('hidden');
+                gateScreen.classList.remove('hidden');
+                gateScreen.classList.add('flex');
+                gateScreen.classList.add('card-animate');
+            }, 400);
+        }
+
+        // 2. عند الضغط على "لا" في البوابة
+        function handleNoClick(e) {
+            if (e) e.preventDefault();
+            noClickCount++;
+
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+            const gateCard = document.getElementById('gate-card');
+            const gateEmoji = document.getElementById('gate-emoji');
+            const gateImg = document.getElementById('gate-sticker-img');
+            const gateFallback = document.getElementById('gate-sticker-fallback');
+            const badge = document.getElementById('gate-reaction-badge');
+
+            // تكبير زر "يب طبعاً" وتصغير زر "لا" تدريجياً
+            yesScale = Math.min(yesScale + 0.18, 2.2);
+            noScale = Math.max(noScale - 0.13, 0.45);
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            // تحديث ستيكر الدب إلى الدب الباكي مع حركة اهتزاز درامية كيوت
+            if (gateImg) {
+                gateImg.src = 'a022beb0.png';
+                gateImg.style.display = 'block';
+                gateImg.alt = 'دب يبكي بشكل كيوت';
+            }
+            if (gateFallback) {
+                gateFallback.textContent = angryEmojis[(noClickCount - 1) % angryEmojis.length];
+                gateFallback.classList.add('hidden');
+            }
+            gateEmoji.classList.remove('sticker-wave', 'sticker-float', 'emoji-pop');
+            gateEmoji.classList.add('sticker-cry-shake');
+
+            // إظهار رسالة رد الفعل القصيرة
+            badge.textContent = noReactions[(noClickCount - 1) % noReactions.length];
+            badge.classList.remove('hidden');
+
+            // اهتزاز خفيف للبطاقة
+            gateCard.classList.remove('shake-anim');
+            void gateCard.offsetWidth;
+            gateCard.classList.add('shake-anim');
+
+            // بعد 3 ضغطات يبدأ زر "لا" بالهروب العشوائي داخل المساحة
+            if (noClickCount >= 3) {
+                moveNoButtonRandomly();
+            } else {
+                noBtn.style.transform = `scale(${noScale})`;
+            }
+        }
+
+        function handleNoHover() {
+            if (noClickCount >= 3) {
+                moveNoButtonRandomly();
+            }
+        }
+
+        function moveNoButtonRandomly() {
+            const noBtn = document.getElementById('no-btn');
+            const randomX = Math.floor(Math.random() * 140) - 70;
+            const randomY = Math.floor(Math.random() * 70) - 35;
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px) scale(${noScale})`;
+        }
+
+        // 3. عند الضغط على "يب طبعاً ❤️"
+        function handleYesClick() {
+            const gateEmoji = document.getElementById('gate-emoji');
+            const gateImg = document.getElementById('gate-sticker-img');
+            const gateFallback = document.getElementById('gate-sticker-fallback');
+            const gateTitle = document.getElementById('gate-title');
+            const gateButtons = document.getElementById('gate-buttons-area');
+            const badge = document.getElementById('gate-reaction-badge');
+
+            createParticles(36, ['❤️', '😍', '🌹', '✨', '🎉']);
+
+            if (gateImg) {
+                gateImg.src = 'f5a83ebe.png';
+                gateImg.style.display = 'block';
+                gateImg.alt = 'دب مع باقة ورد حمراء';
+            }
+            if (gateFallback) {
+                gateFallback.textContent = '😍';
+                gateFallback.classList.add('hidden');
+            }
+            gateEmoji.classList.remove('sticker-cry-shake', 'sticker-wave');
+            gateEmoji.classList.add('sticker-float');
+
+            badge.classList.add('hidden');
+            gateTitle.innerHTML = 'كنت عارف 😍<br><span class="text-lg text-warmBurgundy font-tajawal">هسا تقدري تقري الرسالة</span>';
+            gateButtons.classList.add('hidden');
+
+            setTimeout(() => {
+                const gateScreen = document.getElementById('love-gate-screen');
+                const letterScreen = document.getElementById('letter-screen');
+                gateScreen.classList.add('hidden');
+                letterScreen.classList.remove('hidden');
+                letterScreen.classList.add('flex');
+
+                setTimeout(() => {
+                    document.getElementById('relationship-progress').style.width = '94%';
+                }, 150);
+
+                initDots();
+                renderCard();
+                // تهيئة بطاقة الخدش السحرية بعد إظهار القسم
+                setTimeout(initScratchCard, 250);
+            }, 1300);
+        }
+
+        // 4. التنقل بين بطاقات الرسالة
+        function initDots() {
+            const dotsContainer = document.getElementById('dots-container');
+            dotsContainer.innerHTML = '';
+            letterCards.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.onclick = () => {
+                    currentIndex = idx;
+                    renderCard();
+                };
+                dot.className = `h-2 rounded-full transition-all duration-300 ${
+                    idx === currentIndex ? 'w-7 bg-warmBurgundy' : 'w-2 bg-softRose/70 hover:bg-dustyRose'
+                }`;
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function changeCard(direction) {
+            const nextIndex = currentIndex + direction;
+            if (nextIndex >= 0 && nextIndex < letterCards.length) {
+                currentIndex = nextIndex;
+                renderCard();
+            }
+        }
+
+        function renderCard() {
+            const card = letterCards[currentIndex];
+            const cardContent = document.getElementById('card-content');
+            
+            cardContent.classList.remove('card-animate');
+            void cardContent.offsetWidth;
+            cardContent.classList.add('card-animate');
+
+            document.getElementById('card-badge').textContent = `الرسالة ${currentIndex + 1} من ${letterCards.length}`;
+            document.getElementById('card-icon').textContent = card.icon;
+            document.getElementById('card-title').textContent = card.title;
+            document.getElementById('card-text').textContent = card.text;
+
+            initDots();
+
+            const prevBtn = document.getElementById('prev-btn');
+            const navControls = document.getElementById('nav-controls');
+            const finalActions = document.getElementById('final-actions');
+
+            prevBtn.disabled = currentIndex === 0;
+
+            if (currentIndex === letterCards.length - 1) {
+                navControls.classList.add('hidden');
+                finalActions.classList.remove('hidden');
+                finalActions.classList.add('flex');
+                createParticles(14, ['❤️', '🌹']);
+            } else {
+                navControls.classList.remove('hidden');
+                finalActions.classList.add('hidden');
+                finalActions.classList.remove('flex');
+                document.getElementById('love-reply-msg').classList.add('hidden');
+                document.getElementById('dodge-msg').classList.add('hidden');
+                const runawayBtn = document.getElementById('runaway-btn');
+                if (runawayBtn) {
+                    runawayBtn.classList.remove('hidden');
+                    runawayBtn.style.transform = 'translate(0px, 0px)';
+                }
+            }
+        }
+
+        // 5. زر "مستحيل" الهارب في البطاقة الأخيرة
+        function dodgeFinalButton(e) {
+            if (e) e.preventDefault();
+            const btn = document.getElementById('runaway-btn');
+            const msg = document.getElementById('dodge-msg');
+            if (!btn || !msg) return;
+
+            const randomX = Math.floor(Math.random() * 130) - 65;
+            const randomY = Math.floor(Math.random() * 56) - 28;
+            btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+
+            msg.textContent = finalDodgeMessages[finalDodgeIdx % finalDodgeMessages.length];
+            msg.classList.remove('hidden');
+            finalDodgeIdx++;
+        }
+
+        function sendLoveBurst() {
+            createParticles(36, ['❤️', '🌹', '✨', '📞', '🌙']);
+            launchConfetti(48);
+            const reply = document.getElementById('love-reply-msg');
+            reply.classList.remove('hidden');
+            reply.classList.add('flex');
+            document.getElementById('dodge-msg').classList.add('hidden');
+            const runawayBtn = document.getElementById('runaway-btn');
+            if (runawayBtn) runawayBtn.classList.add('hidden');
+        }
+
+        function sendRemoteKiss() {
+            createParticles(24, ['💋', '❤️', '✨', '🌹']);
+            launchConfetti(24);
+            document.getElementById('kiss-status').classList.remove('hidden');
+        }
+
+        function restartLetter() {
+            currentIndex = 0;
+            renderCard();
+        }
+
+        // 6. زر إرسال حضن / بوسة افتراضية عائم
+        function sendVirtualHug() {
+            hugCount++;
+            document.getElementById('hug-counter').textContent = hugCount;
+            createParticles(14, ['❤️', '💋', '🌹', '🥺', '🤗']);
+        }
+
+        // 7. بطاقة الخدش السحرية (HTML5 Canvas Scratch Card)
+        let isScratching = false;
+
+        function initScratchCard() {
+            const canvas = document.getElementById('scratch-canvas');
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            const ctx = canvas.getContext('2d');
+
+            // رسم الطبقة الذهبية / العنابية اللامعة
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, '#800F2F');
+            grad.addColorStop(0.5, '#D4AF37');
+            grad.addColorStop(1, '#A4133C');
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // نص إرشادي لطيف فوق الطبقة
+            ctx.fillStyle = '#FFF5F5';
+            ctx.font = 'bold 18px Tajawal, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('اخدشي هون لتشوفي السر ✨', canvas.width / 2, canvas.height / 2);
+
+            const scratchAt = (clientX, clientY) => {
+                const r = canvas.getBoundingClientRect();
+                const x = clientX - r.left;
+                const y = clientY - r.top;
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(x, y, 22, 0, Math.PI * 2);
+                ctx.fill();
+            };
+
+            canvas.onmousedown = (e) => { isScratching = true; scratchAt(e.clientX, e.clientY); };
+            canvas.onmousemove = (e) => { if (isScratching) scratchAt(e.clientX, e.clientY); };
+            window.onmouseup = () => { isScratching = false; };
+
+            canvas.ontouchstart = (e) => {
+                isScratching = true;
+                if (e.touches[0]) scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+            };
+            canvas.ontouchmove = (e) => {
+                if (!isScratching) return;
+                e.preventDefault();
+                if (e.touches[0]) scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+            };
+            canvas.ontouchend = () => { isScratching = false; };
+        }
+
+        function revealScratchCard() {
+            const canvas = document.getElementById('scratch-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            createParticles(16, ['✨', '❤️', '🌹']);
+        }
+
+        // 8. مولّد أسباب الحب (Random Reasons Generator)
+        const loveReasons = [
+            "بحب عيونك ووجهك وشعرك وكل تفصيلة فيكِ ❤️",
+            "لأنك دايماً بتهوني عليّ المسافة بضحكتك وصوتك 🌍",
+            "لأنك أشطر بنت رغم كل تعب وضغط الدراسة 📚",
+            "لأنك إنتِ.. والله ما بدي غيرك أبداً 🌹",
+            "حتى لما نزعل ونختلف بنرجع نضحك سوا كأنه ما صار شي 😂",
+            "لأنك الأمان والراحة اللي بلاقيهم بعد أي يوم طويل 🤍"
+        ];
+        let reasonIndex = 0;
+
+        function showNextReason() {
+            const box = document.getElementById('reason-box');
+            const text = document.getElementById('reason-text');
+            if (!box || !text) return;
+
+            text.textContent = loveReasons[reasonIndex % loveReasons.length];
+            reasonIndex++;
+
+            box.classList.remove('emoji-pop');
+            void box.offsetWidth;
+            box.classList.add('emoji-pop');
+
+            createParticles(10, ['❤️', '🌹', '✨']);
+        }
+
+        // 9. مقياس "قديش بتحبيني؟" المشاكس (Unbreakable Love Slider)
+        function onLoveSliderInput(val) {
+            const label = document.getElementById('love-slider-value');
+            if (label) {
+                label.textContent = val >= 100 ? '∞%' : `${val}%`;
+            }
+        }
+
+        function bounceLoveSliderBack() {
+            const slider = document.getElementById('love-slider');
+            const label = document.getElementById('love-slider-value');
+            const toast = document.getElementById('slider-toast');
+            if (!slider || !label || !toast) return;
+
+            if (Number(slider.value) < 100) {
+                toast.classList.remove('hidden');
+                toast.classList.remove('shake-anim');
+                void toast.offsetWidth;
+                toast.classList.add('shake-anim');
+
+                setTimeout(() => {
+                    slider.value = 100;
+                    label.textContent = '∞%';
+                    createParticles(8, ['😂', '❤️']);
+                }, 140);
+            }
+        }
+
+        // 10. كونفيتي ذهبي وأحمر للاحتفال
+        function launchConfetti(count) {
+            const colors = ['#D4AF37', '#C9184A', '#A4133C', '#FF4D6D', '#FFF5F5'];
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const piece = document.createElement('div');
+                    piece.className = 'confetti-piece';
+                    piece.style.left = `${Math.random() * 100}vw`;
+                    piece.style.width = `${Math.random() * 8 + 6}px`;
+                    piece.style.height = `${Math.random() * 12 + 8}px`;
+                    piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    piece.style.animationDuration = `${Math.random() * 2 + 2.2}s`;
+                    document.body.appendChild(piece);
+                    setTimeout(() => piece.remove(), 4500);
+                }, i * 35);
+            }
+        }
+
+        // 11. قلوب ونجوم ذهبية عند كل لمسة أو نقرة في الصفحة
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('#scratch-canvas')) return;
+            const symbols = ['❤️', '✨', '💖', '🌹'];
+            const burstCount = Math.floor(Math.random() * 3) + 3; // 3 إلى 5 قلوب
+            for (let i = 0; i < burstCount; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'tap-heart';
+                heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                heart.style.left = `${e.clientX}px`;
+                heart.style.top = `${e.clientY}px`;
+                heart.style.fontSize = `${Math.random() * 10 + 14}px`;
+                heart.style.setProperty('--dx', `${(Math.random() - 0.5) * 90}px`);
+                heart.style.setProperty('--dy', `${-Math.random() * 70 - 30}px`);
+                heart.style.setProperty('--rot', `${(Math.random() - 0.5) * 60}deg`);
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 950);
+            }
+        });
+
+        // إنشاء الجزيئات والإيموجي المتطايرة
+        function createParticles(count, customSymbols) {
+            const container = document.getElementById('particles-container');
+            const symbols = customSymbols || ['❤️', '❣️', '🌹', '♥️', '✨'];
+
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'floating-particle';
+                    particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    
+                    const startLeft = Math.random() * 100;
+                    const size = Math.random() * 16 + 16;
+                    const duration = Math.random() * 2.2 + 2.2;
+
+                    particle.style.left = `${startLeft}vw`;
+                    particle.style.bottom = `-30px`;
+                    particle.style.fontSize = `${size}px`;
+                    particle.style.animationDuration = `${duration}s`;
+
+                    container.appendChild(particle);
+
+                    setTimeout(() => {
+                        particle.remove();
+                    }, duration * 1000);
+                }, i * 65);
+            }
+        }
+
+        // 12. قسم أسماء الدلع (منظف وبدون تكرار)
+        const nicknamesList = [
+            "My pretty girl", "My lovely girl", "My sweet girl", "My precious girl",
+            "My favorite girl", "My gorgeous girl", "My adorable girl", "My cutest girl",
+            "My special girl", "My lovely little girl", "My sweet little thing", "My pretty little thing",
+            "My little sunshine", "My tiny sunshine", "My little moon", "My little star",
+            "My tiny star", "My little angel", "My soft little angel", "My sweet angel",
+            "My precious angel", "My favorite angel", "My pretty angel", "My sleepy angel",
+            "My silly angel", "My happy girl", "My smiley girl", "My lovely human",
+            "My favorite human", "My favorite soul", "My good girl", "My cutie",
+            "My cutie pie", "My cutie girl", "My sweetie", "My sweetie girl",
+            "My pretty baby", "My sweet baby", "My little baby", "My baby girl",
+            "My tiny baby", "My baby angel", "My baby sunshine", "My little bunny",
+            "My cute bunny", "My sleepy bunny", "My little bear", "My cuddly bear",
+            "My teddy girl", "My little cupcake", "My sweet cupcake", "My little cookie",
+            "My sweet cookie", "My little peach", "My sweet peach", "My little cherry",
+            "My sweet cherry", "My little berry", "My sweet berry", "My little muffin",
+            "My sweet muffin", "My moomyyyy", "My moonlight", "My love",
+            "My sweet love", "My little love", "My favorite love", "My heart",
+            "My little heart", "My whole heart", "My happy place", "My favorite place",
+            "My comfort person", "My safe person", "My favorite person", "My favorite smile",
+            "My favorite face", "My favorite voice", "My favorite laugh", "My favorite girl ever",
+            "My favorite human ever", "My sweetest person", "My sweetest girl", "My starlight",
+            "My little moonbeam", "My tiny moonbeam", "My little sparkle", "My favorite sparkle",
+            "My little dream", "My sweetest dream", "My daydream", "My little wonder",
+            "My little miracle", "My pretty flower", "My little flower", "My sweetest flower",
+            "My little rose", "My little blossom", "My pretty blossom", "My little butterfly",
+            "My tiny butterfly", "My little cloud", "My soft cloud", "My little breeze",
+            "My sunshine girl", "My moon girl", "My star girl", "My little starlight",
+            "My soft little moon", "My tiny universe", "My little universe", "My favorite little universe"
+        ];
+
+        function initNicknames() {
+            const container = document.getElementById('nicknames-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            nicknamesList.forEach((name, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.index = idx;
+                btn.textContent = name;
+                btn.className = 'nickname-pill text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full cursor-pointer select-none';
+                btn.onclick = () => selectNickname(idx, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectNickname(index, pillElement) {
+            const name = nicknamesList[index];
+            const spotlight = document.getElementById('nickname-spotlight');
+            const spotlightText = document.getElementById('spotlight-text');
+
+            document.querySelectorAll('.nickname-pill.active-glow').forEach(el => {
+                el.classList.remove('active-glow');
+            });
+
+            if (pillElement) {
+                pillElement.classList.add('active-glow');
+            }
+
+            if (spotlightText) {
+                spotlightText.textContent = `${name} ❤️`;
+            }
+            if (spotlight) {
+                spotlight.classList.remove('emoji-pop');
+                void spotlight.offsetWidth;
+                spotlight.classList.add('emoji-pop');
+            }
+
+            createParticles(12, ['❤️', '✨', '💖', '🌹']);
+        }
+
+        function pickRandomNickname() {
+            const randomIndex = Math.floor(Math.random() * nicknamesList.length);
+            const pill = document.querySelector(`.nickname-pill[data-index="${randomIndex}"]`);
+            selectNickname(randomIndex, pill);
+            if (pill) {
+                pill.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // تهيئة قائمة الأسماء عند تحميل الصفحة
+        initNicknames();
+
+        // 13. كشف رسالة المفاجأة التشويقية الأخيرة
+        function revealSurpriseTeaser() {
+            const msg = document.getElementById('surprise-teaser-msg');
+            if (msg) {
+                msg.classList.remove('hidden');
+                msg.classList.remove('emoji-pop');
+                void msg.offsetWidth;
+                msg.classList.add('emoji-pop');
+            }
+            createParticles(20, ['😈', '✨', '❤️', '👀', '🌹']);
+        }
+    </script>
+</body>
+</html>
